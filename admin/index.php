@@ -1,0 +1,17 @@
+<?php
+require_once __DIR__ . '/../includes/functions.php';
+require_role(['admin']);                       // chi Admin (SR-2.6)
+$page_title = 'Khu vực quản trị';
+$nUsers = db_all($conn, 'SELECT COUNT(*) n FROM users')[0]['n'];
+$nProd  = db_all($conn, 'SELECT COUNT(*) n FROM products')[0]['n'];
+$nCat   = db_all($conn, 'SELECT COUNT(*) n FROM categories')[0]['n'];
+require __DIR__ . '/../includes/header.php';
+?>
+<h1 class="h1">Khu vực quản trị</h1>
+<div class="stats">
+  <div><b><?= (int)$nUsers ?></b>Tài khoản</div>
+  <div><b><?= (int)$nProd ?></b>Sản phẩm</div>
+  <div><b><?= (int)$nCat ?></b>Danh mục</div>
+</div>
+<p class="note">Các chức năng quản lý sản phẩm, đơn hàng và thống kê sẽ được bổ sung ở bản sau.</p>
+<?php require __DIR__ . '/../includes/footer.php'; ?>
