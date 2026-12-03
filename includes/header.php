@@ -1,8 +1,10 @@
 <?php
 require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/cart_helpers.php';
 $cats = db_all($conn, 'SELECT * FROM categories ORDER BY id');
 $user = current_user();
 $activeCat = (int)($_GET['cat'] ?? 0);
+$cartCount = $user ? cart_count() : 0;
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -13,6 +15,9 @@ $activeCat = (int)($_GET['cat'] ?? 0);
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css">
+<link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/cart.css">
+<script>window.BASE_URL = <?= json_encode(BASE_URL) ?>;</script>
+<script src="<?= BASE_URL ?>/assets/js/cart.js" defer></script>
 </head>
 <body>
 <header class="top">
@@ -31,7 +36,9 @@ $activeCat = (int)($_GET['cat'] ?? 0);
     </form>
 
     <nav class="acct" aria-label="Tài khoản và giỏ hàng">
-      <a href="<?= BASE_URL ?>/index.php" class="cart" title="Giỏ hàng" aria-label="Giỏ hàng">🛒</a>
+      <a href="<?= BASE_URL ?>/cart.php" class="cart" title="Giỏ hàng" aria-label="Giỏ hàng">
+        🛒<span id="cart-badge" class="cart-badge" <?= $cartCount > 0 ? '' : 'hidden' ?>><?= $cartCount ?></span>
+      </a>
       <?php if ($user): ?>
         <span>Xin chào, <b><?= e($user['full_name']) ?></b></span>
         <?php if ($user['role'] !== 'customer'): ?>
