@@ -8,7 +8,7 @@ $rows = db_all(
     'SELECT p.*, c.name AS cat_name, c.icon
      FROM products p
      JOIN categories c ON c.id = p.category_id
-     WHERE p.id = ? LIMIT 1',
+     WHERE p.id = ? AND p.status = \'active\' LIMIT 1',
     'i',
     [$id]
 );
@@ -47,6 +47,14 @@ if ($img !== '') {
     </p>
     <h1 class="h1"><?= e($p['name']) ?></h1>
     <p class="price lg"><?= format_price($p['price']) ?></p>
+
+    <!-- Hiển thị tồn kho -->
+    <?php if ((int)$p['stock'] > 0): ?>
+      <p class="stock ok">Còn <?= (int)$p['stock'] ?> sản phẩm</p>
+    <?php else: ?>
+      <p class="stock out">Hết hàng</p>
+    <?php endif; ?>
+
     <p class="note">Danh mục: <strong><?= e($p['cat_name']) ?></strong></p>
     <p><?= nl2br(e($p['description'] ?: 'Đang cập nhật mô tả chi tiết cho sản phẩm.')) ?></p>
     <button class="btn" type="button" disabled title="Chức năng giỏ hàng sẽ có ở bản sau">Thêm vào giỏ</button>

@@ -150,3 +150,114 @@
     max-width:480px;
     grid-template-columns:1fr;
 }
+
+/* ===== SEARCH & FILTER ===== */
+
+.filterbar{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:16px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+
+.filterbar label{
+    display:block;
+    font-size:.85rem;
+    font-weight:600;
+    color:var(--muted);
+}
+
+.filterbar input,
+.filterbar select{
+    width:100%;
+    margin-top:6px;
+    padding:10px 12px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:var(--bg);
+    color:var(--ink);
+    font:inherit;
+    transition:.2s ease;
+}
+
+.filterbar input:focus,
+.filterbar select:focus{
+    outline:none;
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(59,130,246,.15);
+}
+
+.filterbar .actions{
+    display:flex;
+    align-items:flex-end;
+}
+
+/* ===== INVENTORY MANAGEMENT ===== */
+
+.stockform{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:0;
+}
+
+.stockform input,
+.stockform select{
+    padding:8px 10px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:var(--bg);
+    color:var(--ink);
+    font:inherit;
+}
+
+.stockform input[name="qty"]{
+    width:90px;
+    text-align:center;
+}
+
+.stockform .btn{
+    padding:8px 16px;
+}
+
+.stock{
+    margin:0 0 14px;
+    font-weight:600;
+    font-size:.95rem;
+}
+
+.stock.ok{
+    color:var(--ok);
+}
+
+.stock.out{
+    color:var(--err);
+}
+
+.badge.warn{
+    color:#f59e0b;
+    border-color:#f59e0b;
+    background:rgba(245,158,11,.08);
+}
+
+.badge.out{
+    color:#ef4444;
+    border-color:#ef4444;
+    background:rgba(239,68,68,.08);
+}
+
+.pos{
+    color:var(--ok);
+    font-weight:600;
+}
+
+.neg{
+    color:var(--err);
+    font-weight:600;
+}
