@@ -2,6 +2,7 @@
 require_once __DIR__ . '/functions.php';
 $cats = db_all($conn, 'SELECT * FROM categories ORDER BY id');
 $user = current_user();
+$activeCat = (int)($_GET['cat'] ?? 0);
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -16,16 +17,26 @@ $user = current_user();
 <body>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="<?= BASE_URL ?>/index.php"><span class="logo">M</span> Maison Mốt</a>
+    <a class="brand" href="<?= BASE_URL ?>/index.php">
+      <span class="logo">M</span>
+      <span>Maison Mốt</span>
+    </a>
+
     <form class="search" action="<?= BASE_URL ?>/index.php" method="get">
+      <?php if ($activeCat > 0): ?>
+        <input type="hidden" name="cat" value="<?= $activeCat ?>">
+      <?php endif; ?>
       <input type="search" name="q" placeholder="Tìm áo, váy, giày..." value="<?= e($_GET['q'] ?? '') ?>" aria-label="Từ khóa tìm kiếm">
       <button type="submit">Tìm kiếm</button>
     </form>
-    <nav class="acct">
-      <a href="#" class="cart" title="Giỏ hàng" aria-label="Giỏ hàng">🛒</a>
+
+    <nav class="acct" aria-label="Tài khoản và giỏ hàng">
+      <a href="<?= BASE_URL ?>/index.php" class="cart" title="Giỏ hàng" aria-label="Giỏ hàng">🛒</a>
       <?php if ($user): ?>
         <span>Xin chào, <b><?= e($user['full_name']) ?></b></span>
-        <?php if ($user['role'] !== 'customer'): ?><a href="<?= home_by_role($user['role']) ?>">Khu làm việc</a><?php endif; ?>
+        <?php if ($user['role'] !== 'customer'): ?>
+          <a href="<?= home_by_role($user['role']) ?>">Khu làm việc</a>
+        <?php endif; ?>
         <a href="<?= BASE_URL ?>/logout.php">Đăng xuất</a>
       <?php else: ?>
         <a href="<?= BASE_URL ?>/login.php">Đăng nhập</a>
@@ -33,10 +44,13 @@ $user = current_user();
       <?php endif; ?>
     </nav>
   </div>
+
   <nav class="wrap cats" aria-label="Danh mục sản phẩm">
-    <a href="<?= BASE_URL ?>/index.php">Tất cả</a>
+    <a href="<?= BASE_URL ?>/index.php" class="<?= $activeCat === 0 && empty($_GET['q']) ? 'on' : '' ?>">Tất cả</a>
     <?php foreach ($cats as $c): ?>
-      <a href="<?= BASE_URL ?>/index.php?cat=<?= (int)$c['id'] ?>" class="<?= ((int)($_GET['cat'] ?? 0) === (int)$c['id']) ? 'on' : '' ?>"><?= e($c['name']) ?></a>
+      <a href="<?= BASE_URL ?>/index.php?cat=<?= (int)$c['id'] ?>" class="<?= $activeCat === (int)$c['id'] ? 'on' : '' ?>">
+        <?= e($c['name']) ?>
+      </a>
     <?php endforeach; ?>
   </nav>
 </header>
