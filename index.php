@@ -5,9 +5,10 @@ require 'includes/header.php';
 $q   = trim($_GET['q'] ?? '');
 $cat = (int)($_GET['cat'] ?? 0);
 
+// Đã thêm điều kiện p.status = 'active' để sản phẩm Ngừng bán không hiện ra cho khách
 $base = 'SELECT p.*, c.name AS cat_name, c.icon
          FROM products p
-         JOIN categories c ON c.id = p.category_id';
+         JOIN categories c ON c.id = p.category_id AND p.status = \'active\'';
 
 function render_product_img(array $p, string $extraClass = ''): string
 {
