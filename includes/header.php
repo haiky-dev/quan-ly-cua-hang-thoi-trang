@@ -40,6 +40,7 @@ $cartCount = $user ? cart_count() : 0;
         🛒<span id="cart-badge" class="cart-badge" <?= $cartCount > 0 ? '' : 'hidden' ?>><?= $cartCount ?></span>
       </a>
       <?php if ($user): ?>
+        <a href="<?= BASE_URL ?>/track_order.php">Đơn hàng của tôi</a>
         <span>Xin chào, <b><?= e($user['full_name']) ?></b></span>
         <?php if ($user['role'] !== 'customer'): ?>
           <a href="<?= home_by_role($user['role']) ?>">Khu làm việc</a>

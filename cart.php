@@ -62,7 +62,10 @@ $total = cart_total($items);
     <aside class="cart-sum">
       <h2>Tóm tắt đơn hàng</h2>
       <div class="sum-row"><span>Tổng tiền hàng</span><strong id="cart-total"><?= format_price($total) ?></strong></div>
-      <button type="button" class="btn-cart block" disabled title="Chức năng đặt hàng sẽ làm ở SR-4.4">Đặt hàng</button>
+      
+      <!-- Đã mở khóa nút Đặt hàng -->
+      <a class="btn-cart block" href="<?= BASE_URL ?>/checkout.php">Đặt hàng</a>
+      
       <a class="sum-back" href="<?= BASE_URL ?>/index.php">← Tiếp tục mua sắm</a>
     </aside>
   </div>
