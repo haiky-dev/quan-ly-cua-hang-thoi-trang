@@ -28,3 +28,23 @@ function payment_status_label(string $s): string
 {
     return ['unpaid' => 'Chưa thanh toán', 'paid' => 'Đã thanh toán'][$s] ?? $s;
 }
+
+// Các bước chuyển trạng thái hợp lệ (đi đúng từng bước, hủy được trước khi hoàn thành)
+function order_next_statuses(string $s): array
+{
+    return [
+        'pending'    => ['confirmed', 'cancelled'],
+        'confirmed'  => ['processing', 'cancelled'],
+        'processing' => ['shipping', 'cancelled'],
+        'shipping'   => ['completed', 'cancelled'],
+    ][$s] ?? [];   // completed / cancelled: trạng thái cuối, không đổi nữa
+}
+
+// Trạng thái mà từng vai trò được phép chuyển sang
+function order_allowed_targets(string $role): array
+{
+    if ($role === 'admin') {
+        return array_keys(order_statuses());
+    }
+    return ['confirmed', 'processing', 'shipping'];   // nhân viên
+}
