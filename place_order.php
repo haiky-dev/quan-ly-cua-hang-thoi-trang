@@ -134,14 +134,17 @@ try {
     $stItem->close();
 
     /* ---------- Trừ tồn kho + ghi lịch sử kho ---------- */
-    $stStock = $conn->prepare("UPDATE products SET stock = stock - ? WHERE id = ?");
+    $stStock = $conn->prepare("UPDATE products SET stock = stock - ? WHERE id = ? AND stock >= ?");
     $stLog   = $conn->prepare("INSERT INTO stock_logs (product_id, change_qty, stock_after, reason, user_id) VALUES (?, ?, ?, ?, ?)");
     foreach ($need as $pid => $qty) {
         $after  = (int)$prod[$pid]['stock'] - $qty;
         $change = -$qty;
         $reason = 'Bán hàng - đơn ' . $orderCode;
-        $stStock->bind_param('ii', $qty, $pid);
+                $stStock->bind_param('iii', $qty, $pid, $qty);
         $stStock->execute();
+        if ($stStock->affected_rows !== 1) {   // kho vừa bị đổi, không đủ nữa -> hủy cả đơn
+            throw new RuntimeException('Không đủ số lượng cho "' . $prod[$pid]['name'] . '". Vui lòng quay lại giỏ hàng để điều chỉnh.');
+        }
         $stLog->bind_param('iiisi', $pid, $change, $after, $reason, $userId);
         $stLog->execute();
     }

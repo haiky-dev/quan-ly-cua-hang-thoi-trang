@@ -23,14 +23,15 @@ require __DIR__ . '/../includes/header.php';
   <div><b><?= (int)$nPending ?></b>Chờ xác nhận</div>
 </div>
 
+<p class="note">Các chức năng quản lý và thống kê đã sẵn sàng.</p>
+
 <!-- Các nút quản lý -->
 <p>
   <a class="btn" href="products.php">Quản lý sản phẩm</a>
   <a class="btn" href="categories.php">Quản lý danh mục</a>
   <a class="btn" href="stock.php">Quản lý tồn kho</a>
   <a class="btn" href="orders.php">Quản lý đơn hàng</a>
+  <a class="btn" href="statistics.php">Thống kê doanh thu</a>
 </p>
-
-<p class="note">Chức năng thống kê doanh thu sẽ được bổ sung ở bản sau.</p>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>
